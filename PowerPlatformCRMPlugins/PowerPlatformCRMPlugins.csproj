@@ -1,0 +1,706 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{24E5C39E-BCA0-40FA-B3DC-A73EADC977AB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PowerPlatformCRMPlugins</RootNamespace>
+    <AssemblyName>PowerPlatformCRMPlugins</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>PowerPlatformCRMPlugins.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Crm.Sdk.Proxy, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CrmSdk.CoreAssemblies.9.0.2.59\lib\net462\Microsoft.Crm.Sdk.Proxy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Xrm.Sdk, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CrmSdk.CoreAssemblies.9.0.2.59\lib\net462\Microsoft.Xrm.Sdk.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Http, Version=4.10.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ServiceModel.Http.4.10.3\lib\net461\System.ServiceModel.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Primitives, Version=4.10.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ServiceModel.Primitives.4.10.3\lib\net461\System.ServiceModel.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessRules\AccountPlan\BusinessRuleAccountPlan.cs" />
+    <Compile Include="BusinessRules\AccountPlan\BusinessRuleCreateAccountPlan.cs" />
+    <Compile Include="BusinessRules\AccountPlan\BusinessRuleUpdateAccountPlan.cs" />
+    <Compile Include="BusinessRules\CallReport\BusinessRuleAssignCR.cs" />
+    <Compile Include="BusinessRules\CallReport\BusinessRuleAssociateCR.cs" />
+    <Compile Include="BusinessRules\CallReport\BusinessRuleCallReport.cs" />
+    <Compile Include="BusinessRules\CallReport\BusinessRuleCreateCR.cs" />
+    <Compile Include="BusinessRules\CallReport\BusinessRuleUpdateCR.cs" />
+    <Compile Include="Entities\Account.cs" />
+    <Compile Include="Entities\ActivityPointer.cs" />
+    <Compile Include="Entities\Connection.cs" />
+    <Compile Include="Entities\ConnectionInstance.cs" />
+    <Compile Include="Entities\ConnectionReference.cs" />
+    <Compile Include="Entities\ConnectionRole.cs" />
+    <Compile Include="Entities\Contact.cs" />
+    <Compile Include="Entities\CustomerAddress.cs" />
+    <Compile Include="Entities\ISi_AccountPlan.cs" />
+    <Compile Include="Entities\ISi_AccountPlanCompetitor.cs" />
+    <Compile Include="Entities\ISi_AccountPlanCompetitorPlc.cs" />
+    <Compile Include="Entities\ISi_AccountPlanGeographicArea.cs" />
+    <Compile Include="Entities\ISi_AccountPlanInitiativeAndDevelopment.cs" />
+    <Compile Include="Entities\ISi_AccountPlanMarketSector.cs" />
+    <Compile Include="Entities\ISi_AccountPlanMarketShare.cs" />
+    <Compile Include="Entities\ISi_AccountPlanProductLine.cs" />
+    <Compile Include="Entities\ISi_AccountPlan_ISi_CallReport.cs" />
+    <Compile Include="Entities\ISi_AccountPlan_ISi_CustomerSalesData.cs" />
+    <Compile Include="Entities\ISi_AnnualRebate.cs" />
+    <Compile Include="Entities\ISi_CallReport.cs" />
+    <Compile Include="Entities\IsI_CallReportAction.cs" />
+    <Compile Include="Entities\ISi_CallReport_ContactNn.cs" />
+    <Compile Include="Entities\IsI_CallReport_SystemUser.cs" />
+    <Compile Include="Entities\IsI_CreationDeProDuiT.cs" />
+    <Compile Include="Entities\ISi_CustomerActivity.cs" />
+    <Compile Include="Entities\ISi_CustomerCompetitionEnvironment.cs" />
+    <Compile Include="Entities\ISi_CustomerProduct.cs" />
+    <Compile Include="Entities\ISi_CustomerSalesData.cs" />
+    <Compile Include="Entities\ISi_CustomerSector.cs" />
+    <Compile Include="Entities\ISi_DeliveryPlant.cs" />
+    <Compile Include="Entities\ISi_DeParteMent.cs" />
+    <Compile Include="Entities\IsI_EquipEExternE.cs" />
+    <Compile Include="Entities\ISi_FollowupOfUnprocessedVisits.cs" />
+    <Compile Include="Entities\ISi_FONcTion.cs" />
+    <Compile Include="Entities\ISi_InCoTerms.cs" />
+    <Compile Include="Entities\ISi_Industry.cs" />
+    <Compile Include="Entities\ISi_IndustryCode.cs" />
+    <Compile Include="Entities\ISi_InterETPlc.cs" />
+    <Compile Include="Entities\ISi_MaterialExtra.cs" />
+    <Compile Include="Entities\ISi_MaterialExtra_Template.cs" />
+    <Compile Include="Entities\IsI_OpPortUniteAdUpLiQueR.cs" />
+    <Compile Include="Entities\ISi_ParaMetreDePRodUItGaBarit.cs" />
+    <Compile Include="Entities\ISi_ParaMetreDeProDuiTs.cs" />
+    <Compile Include="Entities\ISi_ParaMetRedExpedition.cs" />
+    <Compile Include="Entities\ISi_PaymentTerms.cs" />
+    <Compile Include="Entities\ISi_PriceListProduct.cs" />
+    <Compile Include="Entities\ISi_PriceList_Clone.cs" />
+    <Compile Include="Entities\ISi_PriceList_Clone_Account.cs" />
+    <Compile Include="Entities\ISi_PriceList_Directive.cs" />
+    <Compile Include="Entities\ISi_PriceList_Note.cs" />
+    <Compile Include="Entities\IsI_PrODuiTdEListedUpLiQueR.cs" />
+    <Compile Include="Entities\ISi_SalesDistrict.cs" />
+    <Compile Include="Entities\ISi_SalesGroup.cs" />
+    <Compile Include="Entities\ISi_ShippingType.cs" />
+    <Compile Include="Entities\ISi_SwOTAnalysis.cs" />
+    <Compile Include="Entities\ISi_SwOTItem.cs" />
+    <Compile Include="Entities\ISi_TransportZone.cs" />
+    <Compile Include="Entities\ISi_VisitFollowup.cs" />
+    <Compile Include="Entities\ISi_VisitParameters.cs" />
+    <Compile Include="Entities\Role.cs" />
+    <Compile Include="Entities\SystemUser.cs" />
+    <Compile Include="Entities\Team.cs" />
+    <Compile Include="Entities\TransactionCurrency.cs" />
+    <Compile Include="Factory\AccountPlan\AbstractFactoryAccountPlan.cs" />
+    <Compile Include="Factory\AccountPlan\FactoryPluginObjectAccountPlan.cs" />
+    <Compile Include="Factory\AccountPlan\IAbstractFactoryAccountPlan.cs" />
+    <Compile Include="Factory\CallReport\AbstractFactoryCallReport.cs" />
+    <Compile Include="Factory\CallReport\FactoryPluginObjectCallReport.cs" />
+    <Compile Include="Factory\CallReport\IAbstractFactoryCallReport.cs" />
+    <Compile Include="HandlerPlugin\AccountPlan\HandlerAccountPlanCreatePreValidationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\AccountPlan\HandlerAccountPlanUpdatePostOperationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\AccountPlan\HandlerAccountPlanUpdatePreOperationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\AccountPlan\HandlerAccountPlanUpdatePreValidationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportAssignPreValidationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportAssociatePreValidationSynchronos.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportCreatePostOperationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportCreatePreValidationSynchronous.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportUpdatePostOperatinSynchronous.cs" />
+    <Compile Include="HandlerPlugin\CallReport\HandlerCallReportUpdatePreOperationSynchronous.cs" />
+    <Compile Include="Infrastructure\Context.cs" />
+    <Compile Include="Infrastructure\ContextService.cs" />
+    <Compile Include="Infrastructure\ContextValidationPlugin.cs" />
+    <Compile Include="Infrastructure\DataverseContext.cs" />
+    <Compile Include="Infrastructure\IContext.cs" />
+    <Compile Include="Infrastructure\IContextService.cs" />
+    <Compile Include="Infrastructure\IDataverseContext.cs" />
+    <Compile Include="Infrastructure\MessageName.cs" />
+    <Compile Include="Infrastructure\PipelineStage.cs" />
+    <Compile Include="Manager\AccountPlan\ManagerAccountPlanAggregator.cs" />
+    <Compile Include="Manager\CallReport\ManagerCallReportAggregator.cs" />
+    <Compile Include="OptionSets\AB_MapApiType.cs" />
+    <Compile Include="OptionSets\ActivityFileAttachment_ObjectCode.cs" />
+    <Compile Include="OptionSets\ActivityPointer_ActivityTypeCode.cs" />
+    <Compile Include="OptionSets\ActivityPointer_DeliveryPriorityCode.cs" />
+    <Compile Include="OptionSets\Activity_MailMergeTypeCode.cs" />
+    <Compile Include="OptionSets\Activity_TypeCode.cs" />
+    <Compile Include="OptionSets\AddListCampaign.cs" />
+    <Compile Include="OptionSets\AdX_ColumnPermissionValues.cs" />
+    <Compile Include="OptionSets\AdX_ContentModerationReason.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTScaleAgreement.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTScaleFrequency.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTScaleImportance.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTScaleLikelihood.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTsCalEquality.cs" />
+    <Compile Include="OptionSets\AdX_LikeRTScaleSatisfaction.cs" />
+    <Compile Include="OptionSets\AdX_ModerationStatus.cs" />
+    <Compile Include="OptionSets\AIOperationOverrideType.cs" />
+    <Compile Include="OptionSets\AIPluginSubtype.cs" />
+    <Compile Include="OptionSets\AIPluginType.cs" />
+    <Compile Include="OptionSets\AllocationType.cs" />
+    <Compile Include="OptionSets\AmPlc_TypeOfMainForm.cs" />
+    <Compile Include="OptionSets\ApplicationAccess.cs" />
+    <Compile Include="OptionSets\ApplicationBasedAccessList_Cloud.cs" />
+    <Compile Include="OptionSets\BookAbleResourceCharacteristicType.cs" />
+    <Compile Include="OptionSets\BotComponentCollectionSharingRoleType.cs" />
+    <Compile Include="OptionSets\BotComponentReusePolicy.cs" />
+    <Compile Include="OptionSets\BotSharingRoleTypes.cs" />
+    <Compile Include="OptionSets\BudgetStatus.cs" />
+    <Compile Include="OptionSets\BulkEmail_Recipient.cs" />
+    <Compile Include="OptionSets\BulkEmail_Recipients.cs" />
+    <Compile Include="OptionSets\Capability.cs" />
+    <Compile Include="OptionSets\CascadeCaseClosurePreference.cs" />
+    <Compile Include="OptionSets\ChatBotLanguage.cs" />
+    <Compile Include="OptionSets\ComponentState.cs" />
+    <Compile Include="OptionSets\ComponentType.cs" />
+    <Compile Include="OptionSets\ConnectionRole_Category.cs" />
+    <Compile Include="OptionSets\ConnectorType.cs" />
+    <Compile Include="OptionSets\ConvertRule_ChannelActivity.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_Deactivate_Status.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_Option.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_Options.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_Qualify_Lead_Options.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_Sales_Entity_Type.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_To_Lead_Disqualify_Status.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_To_Lead_Option.cs" />
+    <Compile Include="OptionSets\Convert_Campaign_Response_To_Lead_Qualify_Status.cs" />
+    <Compile Include="OptionSets\CopilotExampleQuestionTKnowledgeType.cs" />
+    <Compile Include="OptionSets\CRA95_FrEQueNCederENContrE.cs" />
+    <Compile Include="OptionSets\CustomApiFieldType.cs" />
+    <Compile Include="OptionSets\Delete_RecurringAppointmentMaster.cs" />
+    <Compile Include="OptionSets\DependencyType.cs" />
+    <Compile Include="OptionSets\EmailServerProfile_AuthenticationProtocol.cs" />
+    <Compile Include="OptionSets\EntityType.cs" />
+    <Compile Include="OptionSets\Field_Security_Permission_ReadUnmasked.cs" />
+    <Compile Include="OptionSets\Field_Security_Permission_Type.cs" />
+    <Compile Include="OptionSets\FlipSwitch_Options.cs" />
+    <Compile Include="OptionSets\FullSyncState.cs" />
+    <Compile Include="OptionSets\Goal_FiscalPeriod.cs" />
+    <Compile Include="OptionSets\Goal_FiscalYear.cs" />
+    <Compile Include="OptionSets\IncidentResolutionFormType.cs" />
+    <Compile Include="OptionSets\IncidentUpdateAfterResolution.cs" />
+    <Compile Include="OptionSets\Incident_CaseOriginCode.cs" />
+    <Compile Include="OptionSets\InitialCommunication.cs" />
+    <Compile Include="OptionSets\IsInherited.cs" />
+    <Compile Include="OptionSets\isi_accountplanmarketsector.cs" />
+    <Compile Include="OptionSets\ISi_AmountDirective.cs" />
+    <Compile Include="OptionSets\ISi_ApprobationStatuTs.cs" />
+    <Compile Include="OptionSets\ISi_BlockingInstructionsDirections.cs" />
+    <Compile Include="OptionSets\ISi_BusinessSince.cs" />
+    <Compile Include="OptionSets\ISi_CallReportQuestionType.cs" />
+    <Compile Include="OptionSets\IsI_CodeCoUlEur.cs" />
+    <Compile Include="OptionSets\ISi_CommercialInstructionDeliveryPriorIt.cs" />
+    <Compile Include="OptionSets\ISi_CoUlEur.cs" />
+    <Compile Include="OptionSets\ISi_CoUlEurQuestionRepOnSe.cs" />
+    <Compile Include="OptionSets\ISi_CoUlEurSatisfaction.cs" />
+    <Compile Include="OptionSets\ISi_CountryCodes.cs" />
+    <Compile Include="OptionSets\ISi_CreditControlArea.cs" />
+    <Compile Include="OptionSets\ISi_CurrentState.cs" />
+    <Compile Include="OptionSets\ISi_Customer.cs" />
+    <Compile Include="OptionSets\ISi_CustomerSize.cs" />
+    <Compile Include="OptionSets\ISi_CustomerType.cs" />
+    <Compile Include="OptionSets\ISi_CutLength.cs" />
+    <Compile Include="OptionSets\ISi_DealTypePricingAgreementDuration.cs" />
+    <Compile Include="OptionSets\ISi_DealTypePricingExplanation.cs" />
+    <Compile Include="OptionSets\ISi_DealTypeSurchargeDuration.cs" />
+    <Compile Include="OptionSets\ISi_DeliveryPriority.cs" />
+    <Compile Include="OptionSets\isi_departement.cs" />
+    <Compile Include="OptionSets\ISi_DiameterUnit.cs" />
+    <Compile Include="OptionSets\ISi_DirectiveType.cs" />
+    <Compile Include="OptionSets\ISi_DisplayMode.cs" />
+    <Compile Include="OptionSets\ISi_DistributionChannel.cs" />
+    <Compile Include="OptionSets\ISi_FinishingInstructionsDirections.cs" />
+    <Compile Include="OptionSets\ISi_Geography.cs" />
+    <Compile Include="OptionSets\ISi_InfluenceOnPurchase.cs" />
+    <Compile Include="OptionSets\ISi_Language.cs" />
+    <Compile Include="OptionSets\ISi_LiSteDePrixStatuTs.cs" />
+    <Compile Include="OptionSets\ISi_LoadingInstructionsDirections.cs" />
+    <Compile Include="OptionSets\ISi_NumberOfAttendees.cs" />
+    <Compile Include="OptionSets\ISi_OptIoNdArRoNdI.cs" />
+    <Compile Include="OptionSets\ISi_OptionDeQuantiTeDeVente.cs" />
+    <Compile Include="OptionSets\ISi_PackagingInstructionsWrappingType.cs" />
+    <Compile Include="OptionSets\ISi_PriceGroup.cs" />
+    <Compile Include="OptionSets\ISi_PriceList.cs" />
+    <Compile Include="OptionSets\ISi_PricingMethodCode.cs" />
+    <Compile Include="OptionSets\ISi_ProfitCenter.cs" />
+    <Compile Include="OptionSets\IsI_RABAIsVolumePeriodicItE.cs" />
+    <Compile Include="OptionSets\ISi_RegLedArRoNdI.cs" />
+    <Compile Include="OptionSets\isi_salesgroup.cs" />
+    <Compile Include="OptionSets\ISi_SapDivision.cs" />
+    <Compile Include="OptionSets\ISi_ShippingInstructionsTruckingCompany.cs" />
+    <Compile Include="OptionSets\IsI_ShippingInstructionsTruckType.cs" />
+    <Compile Include="OptionSets\isi_shippingtype.cs" />
+    <Compile Include="OptionSets\ISi_SuPortForPlc.cs" />
+    <Compile Include="OptionSets\ISi_SurchargeType.cs" />
+    <Compile Include="OptionSets\ISi_SwOTType.cs" />
+    <Compile Include="OptionSets\ISi_TarPingInstructionsDirections.cs" />
+    <Compile Include="OptionSets\ISi_TypedAction.cs" />
+    <Compile Include="OptionSets\ISi_TypeDeComPetitEur.cs" />
+    <Compile Include="OptionSets\ISi_TypeDePRodUItAmPlc.cs" />
+    <Compile Include="OptionSets\ISi_TypeDeProspect.cs" />
+    <Compile Include="OptionSets\ISi_TypeDerENContrE.cs" />
+    <Compile Include="OptionSets\ISi_TypedInitiative.cs" />
+    <Compile Include="OptionSets\ISi_WireProductSpecification.cs" />
+    <Compile Include="OptionSets\KnowledgeArticle_ExpirationState.cs" />
+    <Compile Include="OptionSets\Lead_SalesStage.cs" />
+    <Compile Include="OptionSets\MainFewShotEntityType.cs" />
+    <Compile Include="OptionSets\MakerFewShotSqlCorrectness.cs" />
+    <Compile Include="OptionSets\Metric_GoalType.cs" />
+    <Compile Include="OptionSets\MobileOfflineEnabledEntities.cs" />
+    <Compile Include="OptionSets\MsDynCe_ContentState.cs" />
+    <Compile Include="OptionSets\MsdynCrm_AccountActivityAssignment.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ActivityAssignment.cs" />
+    <Compile Include="OptionSets\MsdynCrm_AddToCalendarChoiceOptions.cs" />
+    <Compile Include="OptionSets\MsdynCrm_BackgroundSizeType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_BackgroundWidthType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_BorderStyleType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ClickMapKPIs.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ContentBlockAvailability.cs" />
+    <Compile Include="OptionSets\MsdynCrm_CustomerJourney_MsdynCrm_EntityTarget.cs" />
+    <Compile Include="OptionSets\MsdynCrm_CustomerJourney_Purpose.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Days.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Default_Template_Tags.cs" />
+    <Compile Include="OptionSets\MsdynCrm_DesignerFeatures.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Email_ContentType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Email_Template_Market_Type.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Email_Template_Optimized_For.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Email_Template_Purpose.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Email_Template_Visual_Style.cs" />
+    <Compile Include="OptionSets\MsdynCrm_EntityUpdateBehaviorOnSubmit.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Feature_State_Option_Set.cs" />
+    <Compile Include="OptionSets\MsdynCrm_FileCategory.cs" />
+    <Compile Include="OptionSets\MsdynCrm_FitType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_GeOkPIs.cs" />
+    <Compile Include="OptionSets\MsdynCrm_GeoRegion.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ImagePickerAssetsProviders.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingEmailTest_Status.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingFormField_RenderingControls.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingFormField_SupportedDataFormats.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingFormField_SupportedDataTypes.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingForm_VisualStyle.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPageConfiguration_MsdynCrm_PortalInstallationStatus.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPageConfiguration_MsdynCrm_PortalIntegrationType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_ContentType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_MarketType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_OptimizedFor.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_Purpose.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_Type.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MarketingPage_VisualStyle.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MatchingStrategy_Target.cs" />
+    <Compile Include="OptionSets\MsdynCrm_MessageDesignation.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ProcessScope.cs" />
+    <Compile Include="OptionSets\MsdynCrm_ScheduleType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_SetupDomain_Status.cs" />
+    <Compile Include="OptionSets\MsdynCrm_SocialChannelList.cs" />
+    <Compile Include="OptionSets\MsdynCrm_SourceSystem.cs" />
+    <Compile Include="OptionSets\MsdynCrm_StartTimeHour.cs" />
+    <Compile Include="OptionSets\MsdynCrm_StartTimeMinute.cs" />
+    <Compile Include="OptionSets\MsdynCrm_SyncStatus.cs" />
+    <Compile Include="OptionSets\MsdynCrm_TargetType.cs" />
+    <Compile Include="OptionSets\MsdynCrm_TemplateSupportedLanguages.cs" />
+    <Compile Include="OptionSets\MsdynCrm_Website_Purpose.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ChannelConsentResolutionOverrides.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentLevel.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentLinkType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentModel.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentSource.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentTypeValue.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ConsentValue.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ContactCreation_Choice.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ContactPointType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_CXpMessageIntendedUse.cs" />
+    <Compile Include="OptionSets\MsDynMkt_DefaultTarget_Audience_Choice.cs" />
+    <Compile Include="OptionSets\MsDynMkt_DoIJobStatus_OptionSet.cs" />
+    <Compile Include="OptionSets\MsDynMkt_EventMetadataIntegrationStatus.cs" />
+    <Compile Include="OptionSets\MsDynMkt_EventMetadataState.cs" />
+    <Compile Include="OptionSets\MsDynMkt_EventMetadataStatus.cs" />
+    <Compile Include="OptionSets\MsDynMkt_EventParameterType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ExternalConsentResolutionOptions.cs" />
+    <Compile Include="OptionSets\MsDynMkt_Feature_State_Option_Set.cs" />
+    <Compile Include="OptionSets\MsDynMkt_FitType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_FormAudienceMatchingChoice.cs" />
+    <Compile Include="OptionSets\MsDynMkt_FormCustomFieldTypes.cs" />
+    <Compile Include="OptionSets\MsDynMkt_HandlingDuplicateContacts.cs" />
+    <Compile Include="OptionSets\MsDynMkt_HandlingDuplicateLeads.cs" />
+    <Compile Include="OptionSets\MsDynMkt_Jurisdiction.cs" />
+    <Compile Include="OptionSets\MsDynMkt_MarketingFormSubmissionType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_MarketingFormType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_MessageDesignation.cs" />
+    <Compile Include="OptionSets\MsDynMkt_OptInOut.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ParentEmailStatusCode.cs" />
+    <Compile Include="OptionSets\MsDynMkt_PicklistSupportedLanguages.cs" />
+    <Compile Include="OptionSets\MsDynMkt_PlaceholderType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_PostSubmissionActions.cs" />
+    <Compile Include="OptionSets\MsDynMkt_ProcessScope.cs" />
+    <Compile Include="OptionSets\MsDynMkt_PurposeEnforcementModel.cs" />
+    <Compile Include="OptionSets\MsDynMkt_PurposeType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_Reason.cs" />
+    <Compile Include="OptionSets\MsDynMkt_Source.cs" />
+    <Compile Include="OptionSets\MsDynMkt_TargetType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_TemplateSupportedLanguages.cs" />
+    <Compile Include="OptionSets\MsDynMkt_TimeZoneType.cs" />
+    <Compile Include="OptionSets\MsDynMkt_USecJOConsentSystemFormKT.cs" />
+    <Compile Include="OptionSets\Msdyn_ActionType.cs" />
+    <Compile Include="OptionSets\Msdyn_AgentDisplayName.cs" />
+    <Compile Include="OptionSets\Msdyn_AgentInputLanguage.cs" />
+    <Compile Include="OptionSets\Msdyn_AnalyticsReportType.cs" />
+    <Compile Include="OptionSets\Msdyn_ApiVersionOptions.cs" />
+    <Compile Include="OptionSets\Msdyn_ApplicationType.cs" />
+    <Compile Include="OptionSets\Msdyn_AssignmentConfigurationStepType.cs" />
+    <Compile Include="OptionSets\Msdyn_AttachmentType.cs" />
+    <Compile Include="OptionSets\Msdyn_BasePresenceStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_BookAbleResourceType.cs" />
+    <Compile Include="OptionSets\Msdyn_BotFailureActionType.cs" />
+    <Compile Include="OptionSets\Msdyn_CapacityFormat.cs" />
+    <Compile Include="OptionSets\Msdyn_ChannelMessageContextPartType.cs" />
+    <Compile Include="OptionSets\Msdyn_ChannelMessagePartType.cs" />
+    <Compile Include="OptionSets\Msdyn_CI_Locale.cs" />
+    <Compile Include="OptionSets\Msdyn_ComputationAccuracy.cs" />
+    <Compile Include="OptionSets\Msdyn_ConfigurationStatus_OptionSet.cs" />
+    <Compile Include="OptionSets\Msdyn_ConsoleApplicationNotificationAction.cs" />
+    <Compile Include="OptionSets\Msdyn_ConsoleApplicationParameterRuntimeType.cs" />
+    <Compile Include="OptionSets\Msdyn_ConsultModeType.cs" />
+    <Compile Include="OptionSets\Msdyn_ConversationAccessType.cs" />
+    <Compile Include="OptionSets\Msdyn_ConversationAction_Language_Locale.cs" />
+    <Compile Include="OptionSets\Msdyn_ConversationCharacteristicSource.cs" />
+    <Compile Include="OptionSets\Msdyn_ConversationCharacteristicStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_Conversation_StateCode.cs" />
+    <Compile Include="OptionSets\Msdyn_Conversation_StatusCode.cs" />
+    <Compile Include="OptionSets\Msdyn_DataflowTemplateState.cs" />
+    <Compile Include="OptionSets\Msdyn_DataLoadConfigStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_DataSetType.cs" />
+    <Compile Include="OptionSets\Msdyn_DatAverseComponentType.cs" />
+    <Compile Include="OptionSets\Msdyn_DecisionRuleSetType.cs" />
+    <Compile Include="OptionSets\Msdyn_DesktopNotificationSettings.cs" />
+    <Compile Include="OptionSets\Msdyn_DesktopNotificationVisibility.cs" />
+    <Compile Include="OptionSets\Msdyn_DeviceEvent.cs" />
+    <Compile Include="OptionSets\Msdyn_EmailTemplateType.cs" />
+    <Compile Include="OptionSets\Msdyn_EventType.cs" />
+    <Compile Include="OptionSets\Msdyn_ExtensionType.cs" />
+    <Compile Include="OptionSets\Msdyn_ExternalParticipantChannelType.cs" />
+    <Compile Include="OptionSets\Msdyn_FlaggedStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_Flow_ApprovalResponseOptionsType.cs" />
+    <Compile Include="OptionSets\Msdyn_Flow_ApprovalStage.cs" />
+    <Compile Include="OptionSets\Msdyn_Flow_Approval_Priority.cs" />
+    <Compile Include="OptionSets\Msdyn_Flow_Approval_RequestType.cs" />
+    <Compile Include="OptionSets\Msdyn_HarvestingTag.cs" />
+    <Compile Include="OptionSets\Msdyn_IeRMlModelStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_IeRMlModelTrainingStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_ImportConfigType.cs" />
+    <Compile Include="OptionSets\Msdyn_Intent_Source.cs" />
+    <Compile Include="OptionSets\Msdyn_InviteStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_IotAggregation.cs" />
+    <Compile Include="OptionSets\Msdyn_IotFieldDataFormat.cs" />
+    <Compile Include="OptionSets\Msdyn_IotMappingType.cs" />
+    <Compile Include="OptionSets\Msdyn_IotSearchType.cs" />
+    <Compile Include="OptionSets\Msdyn_IotSource.cs" />
+    <Compile Include="OptionSets\Msdyn_KPiComputationAccuracy.cs" />
+    <Compile Include="OptionSets\Msdyn_LanguageCodes.cs" />
+    <Compile Include="OptionSets\Msdyn_LeadGradeOptSet.cs" />
+    <Compile Include="OptionSets\Msdyn_LeadScoreTrendOptSet.cs" />
+    <Compile Include="OptionSets\Msdyn_LiveWorkItemEventType.cs" />
+    <Compile Include="OptionSets\Msdyn_McSBotStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_MlModelType.cs" />
+    <Compile Include="OptionSets\Msdyn_MlTrainingStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_Msdyn_UnifiedRoutingRun_Msdyn_RoutingStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_NotificationTheme.cs" />
+    <Compile Include="OptionSets\Msdyn_NotificationTypes.cs" />
+    <Compile Include="OptionSets\Msdyn_NumberOfSearchResults.cs" />
+    <Compile Include="OptionSets\Msdyn_Objective.cs" />
+    <Compile Include="OptionSets\Msdyn_OCAdminMode.cs" />
+    <Compile Include="OptionSets\Msdyn_OCAuthenticationType.cs" />
+    <Compile Include="OptionSets\Msdyn_OCAuthSettingEndpointRegions.cs" />
+    <Compile Include="OptionSets\Msdyn_OCCallingOptions.cs" />
+    <Compile Include="OptionSets\Msdyn_OCCallSessionEvenTreasons.cs" />
+    <Compile Include="OptionSets\Msdyn_OCCommunicationProvider.cs" />
+    <Compile Include="OptionSets\Msdyn_OCMessageReceiver.cs" />
+    <Compile Include="OptionSets\Msdyn_OCMessageTemplateTrigger.cs" />
+    <Compile Include="OptionSets\Msdyn_OCRichObjectType.cs" />
+    <Compile Include="OptionSets\Msdyn_OCRichObject_Msdyn_Locale.cs" />
+    <Compile Include="OptionSets\Msdyn_OCSiTrainingDataStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_OcSkillIdentMlModelStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_OcSkillIdentMlModelTrainingStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_OCSystemMessageEventType.cs" />
+    <Compile Include="OptionSets\Msdyn_OCSystemMessageType.cs" />
+    <Compile Include="OptionSets\Msdyn_OpportunityGradeOptSet.cs" />
+    <Compile Include="OptionSets\Msdyn_OpportunityScoreTrendOptSet.cs" />
+    <Compile Include="OptionSets\Msdyn_OverflowActionType.cs" />
+    <Compile Include="OptionSets\Msdyn_OwnerViewState.cs" />
+    <Compile Include="OptionSets\Msdyn_PanelStateOptions.cs" />
+    <Compile Include="OptionSets\Msdyn_PaneState.cs" />
+    <Compile Include="OptionSets\Msdyn_PersonalMessage_LocaleField.cs" />
+    <Compile Include="OptionSets\Msdyn_PersonaSecurityRoleMapping_Msdyn_PersonaType.cs" />
+    <Compile Include="OptionSets\Msdyn_PlaybookActivity_Priority.cs" />
+    <Compile Include="OptionSets\Msdyn_PlaybookActivity_Time.cs" />
+    <Compile Include="OptionSets\Msdyn_PostConversationSurveyMode.cs" />
+    <Compile Include="OptionSets\Msdyn_PredictiveScoreTrend.cs" />
+    <Compile Include="OptionSets\Msdyn_PredictiveScoringGrade.cs" />
+    <Compile Include="OptionSets\Msdyn_PreferredAgentBackupMode.cs" />
+    <Compile Include="OptionSets\Msdyn_PropertyType.cs" />
+    <Compile Include="OptionSets\Msdyn_QueueAssignmentStrategy.cs" />
+    <Compile Include="OptionSets\Msdyn_QueueType.cs" />
+    <Compile Include="OptionSets\Msdyn_Relationship_Cardinality.cs" />
+    <Compile Include="OptionSets\Msdyn_ReviewState.cs" />
+    <Compile Include="OptionSets\Msdyn_ReviewStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_RoutingConfigurationStepType.cs" />
+    <Compile Include="OptionSets\Msdyn_RoutingFailureStage.cs" />
+    <Compile Include="OptionSets\Msdyn_RuleSetAuthoringMode.cs" />
+    <Compile Include="OptionSets\Msdyn_SalesMotion_Type.cs" />
+    <Compile Include="OptionSets\Msdyn_SaleSplay_Type.cs" />
+    <Compile Include="OptionSets\Msdyn_ScreenPopTimeout.cs" />
+    <Compile Include="OptionSets\Msdyn_SequenceStep_Subtype.cs" />
+    <Compile Include="OptionSets\Msdyn_SequenceStep_Type.cs" />
+    <Compile Include="OptionSets\Msdyn_SequenceTemplateSupportedLanguages.cs" />
+    <Compile Include="OptionSets\Msdyn_SessionOutcome.cs" />
+    <Compile Include="OptionSets\Msdyn_SessionOutcomeReason.cs" />
+    <Compile Include="OptionSets\Msdyn_SessionTypeOptions.cs" />
+    <Compile Include="OptionSets\Msdyn_SmsTemplate_Category.cs" />
+    <Compile Include="OptionSets\Msdyn_SmsTemplate_Permission.cs" />
+    <Compile Include="OptionSets\Msdyn_SolutionArea_Type.cs" />
+    <Compile Include="OptionSets\Msdyn_SpamType.cs" />
+    <Compile Include="OptionSets\Msdyn_StreamSource.cs" />
+    <Compile Include="OptionSets\Msdyn_SuggestedPriority.cs" />
+    <Compile Include="OptionSets\Msdyn_SuggestionControlType.cs" />
+    <Compile Include="OptionSets\Msdyn_SuggestionType.cs" />
+    <Compile Include="OptionSets\Msdyn_SurveyProvider.cs" />
+    <Compile Include="OptionSets\Msdyn_TimeRangeType.cs" />
+    <Compile Include="OptionSets\Msdyn_TimeTrackerCategoryOptionSet.cs" />
+    <Compile Include="OptionSets\Msdyn_TimeTrackerReasonCategoryOptionSet.cs" />
+    <Compile Include="OptionSets\Msdyn_UnifiedRoutingDiagnostic_Msdyn_DiagnosticDataType.cs" />
+    <Compile Include="OptionSets\Msdyn_UnifiedRoutingDiagnostic_Msdyn_RuleType.cs" />
+    <Compile Include="OptionSets\Msdyn_UpgradeStatus.cs" />
+    <Compile Include="OptionSets\Msdyn_VisitorJourneyType.cs" />
+    <Compile Include="OptionSets\Msdyn_VisualizationConfigType.cs" />
+    <Compile Include="OptionSets\Msdyn_ViVaCopilotType.cs" />
+    <Compile Include="OptionSets\Msdyn_WorkDistributionMode.cs" />
+    <Compile Include="OptionSets\Msdyn_WorkspaceType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_AllowMeetingChat.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_Area.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_AudienceType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_AutoAdmittedUsers.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_CheckInType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_CompanySize.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_ConfigurationState.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_CreationSource.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_CustomRegistrationFieldType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_DescriptorSyncStatus.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_EventFormat.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_EventType.cs" />
+    <Compile Include="OptionSets\MsEVtMgT_EventVendorTypeOptionSet.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_FloorPlan.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_Gender.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_Industry.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_MemberRole.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_MemberType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_NoOrYes.cs" />
+    <Compile Include="OptionSets\MsEVtMgT_NotifyAuthoritiesOfEventOptionSet.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_PrimaryGoal.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_PrimaryRole.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_ProviderServiceStatus.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_PublishStatus.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_RoomType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SeatType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SessionType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SourceSystem.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SpeakerType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SponsorshipCategory.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SponsorshipType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_SquareUnits.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_Status.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_StreamingProvider.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_TrackType.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_VehicleTypePreference.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_WebinarInvitationOptions.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_WebinarLanguage.cs" />
+    <Compile Include="OptionSets\MsEVtMgT_YearsInIndustry.cs" />
+    <Compile Include="OptionSets\MSeVTmGt_YesOrNo.cs" />
+    <Compile Include="OptionSets\MsFt_DataState.cs" />
+    <Compile Include="OptionSets\MsGdPr_GdPr_Consent_Option_Set.cs" />
+    <Compile Include="OptionSets\MsPp_ColumnPermissionValues.cs" />
+    <Compile Include="OptionSets\Need.cs" />
+    <Compile Include="OptionSets\OfficeDocument_DocumentType.cs" />
+    <Compile Include="OptionSets\OnlineMeetingType.cs" />
+    <Compile Include="OptionSets\OpenAIsChemAversion.cs" />
+    <Compile Include="OptionSets\Opportunity_SalesStage.cs" />
+    <Compile Include="OptionSets\Organization_ApplicationBasedAccessControlMode.cs" />
+    <Compile Include="OptionSets\Organization_SameSiteModeForSessionCookie.cs" />
+    <Compile Include="OptionSets\OrgInsightsConfiguration_LookBack.cs" />
+    <Compile Include="OptionSets\OrgInsightsConfiguration_PlotOption.cs" />
+    <Compile Include="OptionSets\Photo_Resolution.cs" />
+    <Compile Include="OptionSets\PowerBiMashupParameterValueSource.cs" />
+    <Compile Include="OptionSets\PowerPageComponentType.cs" />
+    <Compile Include="OptionSets\PowerPageLanguages.cs" />
+    <Compile Include="OptionSets\PrincipalSyncAttributeMapping_SyncDirection.cs" />
+    <Compile Include="OptionSets\Processstage_Category.cs" />
+    <Compile Include="OptionSets\PurchaseProcess.cs" />
+    <Compile Include="OptionSets\PurchaseTimeFrame.cs" />
+    <Compile Include="OptionSets\QOOIDetail_SkipPriceCalculation.cs" />
+    <Compile Include="OptionSets\QooiProduct_ProductType.cs" />
+    <Compile Include="OptionSets\QooiProduct_PropertiesConfigurationStatus.cs" />
+    <Compile Include="OptionSets\Qooi_PricingErrorCode.cs" />
+    <Compile Include="OptionSets\QOOI_SkipPriceCalculation.cs" />
+    <Compile Include="OptionSets\QuoteCreationMethod.cs" />
+    <Compile Include="OptionSets\RangeEnds_Options.cs" />
+    <Compile Include="OptionSets\RecurrenceRule_MonthOfYear.cs" />
+    <Compile Include="OptionSets\RegistrationStatusType.cs" />
+    <Compile Include="OptionSets\RepeatPattern_Options.cs" />
+    <Compile Include="OptionSets\ResourceType.cs" />
+    <Compile Include="OptionSets\RestApiAuthType.cs" />
+    <Compile Include="OptionSets\RunDesktopFlowConnectionType.cs" />
+    <Compile Include="OptionSets\SalesOrderCreationMethod.cs" />
+    <Compile Include="OptionSets\SameWeekday_Options.cs" />
+    <Compile Include="OptionSets\SameWeekWeek_Options.cs" />
+    <Compile Include="OptionSets\SearchEntity.cs" />
+    <Compile Include="OptionSets\SecurityRole_IsAutoAssigned.cs" />
+    <Compile Include="OptionSets\Selection_Rule_Criteria.cs" />
+    <Compile Include="OptionSets\Selection_Rule_Quantity.cs" />
+    <Compile Include="OptionSets\Selection_Rule_Sites.cs" />
+    <Compile Include="OptionSets\ServiceAppointment_StartDate.cs" />
+    <Compile Include="OptionSets\ServiceAppointment_StartTime.cs" />
+    <Compile Include="OptionSets\ServiceAppointment_Status.cs" />
+    <Compile Include="OptionSets\ServiceStage.cs" />
+    <Compile Include="OptionSets\SharePointDocumentLocation_LocationType.cs" />
+    <Compile Include="OptionSets\SharePointSite_ServiceType.cs" />
+    <Compile Include="OptionSets\SharePoint_ValidationStatus.cs" />
+    <Compile Include="OptionSets\SharePoint_ValidationStatusReason.cs" />
+    <Compile Include="OptionSets\Sla_SlaEnabledEntities.cs" />
+    <Compile Include="OptionSets\SocialActivity_PostMessageType.cs" />
+    <Compile Include="OptionSets\SocialProfile_Community.cs" />
+    <Compile Include="OptionSets\SynapseLinkDestinationSyncState.cs" />
+    <Compile Include="OptionSets\SynapseLinkEntityMetadataState.cs" />
+    <Compile Include="OptionSets\SynapseLinkEntityPartitionStrategy.cs" />
+    <Compile Include="OptionSets\SynapseLinkEntitySource.cs" />
+    <Compile Include="OptionSets\SynapseLinkEntitySyncState.cs" />
+    <Compile Include="OptionSets\SynapseLinkExternalTableState.cs" />
+    <Compile Include="OptionSets\SynapseLinkProfileEntityType.cs" />
+    <Compile Include="OptionSets\SynapseLinkProfileState.cs" />
+    <Compile Include="OptionSets\SynapseLinkProFiletype.cs" />
+    <Compile Include="OptionSets\SynapseLinkScheduleRecurrenceUnit.cs" />
+    <Compile Include="OptionSets\SynapseLinkScheduleType.cs" />
+    <Compile Include="OptionSets\SynapseLinkSynapseTableCreationState.cs" />
+    <Compile Include="OptionSets\SyncAttributeMapping_SyncDirection.cs" />
+    <Compile Include="OptionSets\SyncStatus.cs" />
+    <Compile Include="OptionSets\TemplateDefaultView.cs" />
+    <Compile Include="OptionSets\WorkflowLog_ObjectTypeCode.cs" />
+    <Compile Include="OptionSets\Workflow_RunAs.cs" />
+    <Compile Include="OptionSets\Workflow_Stage.cs" />
+    <Compile Include="OptionSets\YearlyMonth_Options.cs" />
+    <Compile Include="Plugins\AccountPlanPlugin.cs" />
+    <Compile Include="Plugins\CallReportPlugin.cs" />
+    <Compile Include="Shared\ConstantePlugin.cs" />
+    <Compile Include="Shared\EnumPluginContext.cs" />
+    <Compile Include="Shared\ExtensionMethods.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\AccountPlanRepository.cs" />
+    <Compile Include="Repository\CallReportRepository.cs" />
+    <Compile Include="Repository\CallReportSystemUserRepository.cs" />
+    <Compile Include="Repository\DataverseRepository.cs" />
+    <Compile Include="Repository\IDataverseRepository.cs" />
+    <Compile Include="Rule\AccountPlan\IRuleTriggerAggregatorIRuleTriggerAggregatorAccountPlan.cs" />
+    <Compile Include="Rule\AccountPlan\RuleTriggerAccountPlanCreatePreValidationSynchronous.cs" />
+    <Compile Include="Rule\AccountPlan\RuleTriggerAccountPlanUpdatePostOperationSynchronous.cs" />
+    <Compile Include="Rule\AccountPlan\RuleTriggerAccountPlanUpdatePreOperationSynchronous.cs" />
+    <Compile Include="Rule\AccountPlan\RuleTriggerAccountPlanUpdatePreValidationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\IRuleTriggerAggregatorIRuleTriggerAggregatorCallReport.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportAssociatePreValidationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportAssignPreValidationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportCreatePostOperationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportCreatePreValidationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportUpdatePostOperationSynchronous.cs" />
+    <Compile Include="Rule\CallReport\RuleTriggerCallReportUpdatePreOperationSynchronous.cs" />
+    <Compile Include="Shared\DataverseContext.cs" />
+    <Compile Include="Shared\EntityOptionSetEnum.cs" />
+    <Compile Include="Shared\ManagerServices.cs" />
+    <Compile Include="Shared\PluginBase.cs" />
+    <Compile Include="Shared\Util.cs" />
+    <Compile Include="Utils\AccountPlanUtils\QueryUtils.cs" />
+    <Compile Include="Utils\CallReportsUtils\QueryUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="PowerPlatformCRMPlugins.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
